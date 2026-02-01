@@ -1,0 +1,59 @@
+📌 Question (Short)
+
+Given a sorted array of characters letters and a character target, find the smallest character strictly greater than target.
+If no such character exists, return the first character of the array (circular behavior).
+
+💡 Key Observations
+
+The array is sorted → use Binary Search
+
+We are looking for first element > target
+
+If all characters are <= target, answer wraps around to letters[0]
+
+This is a classic upper_bound pattern
+
+🚀 Approach (Binary Search)
+
+Initialize:
+
+l = 0, r = n-1
+
+Perform binary search:
+
+If letters[mid] > target
+→ potential answer, move left (r = mid - 1)
+
+Else
+→ move right (l = mid + 1)
+
+After loop:
+
+If l == n, no greater character exists → return letters[0]
+
+Else return letters[l]
+
+⏱️ Time Complexity: O(log n)
+📦 Space Complexity: O(1)
+Code (C++)
+class Solution {
+public:
+    char nextGreatestLetter(vector<char>& letters, char target) {
+        int l = 0, r = letters.size() - 1;
+
+        while (l <= r) {
+            int mid = l + (r - l) / 2;
+
+            if (letters[mid] > target)
+                r = mid - 1;
+            else
+                l = mid + 1;
+        }
+
+        // wrap-around case
+        if (l == letters.size())
+            return letters[0];
+
+        return letters[l];
+    }
+};
