@@ -1,3 +1,6 @@
+## Solution Code
+
+```cpp
 class Solution {
 public:
     long long f(int i , int k , int dist , int prev , vector<int>& nums, vector<vector<vector<long long>>> &dp){
@@ -17,3 +20,4 @@ public:
         return f(1,k-1,dist,0,nums,dp)+nums[0];
     }
 };
+```
